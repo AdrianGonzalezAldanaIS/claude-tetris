@@ -92,6 +92,20 @@ jobs:
                - **Información faltante**: preguntas concretas si el issue es ambiguo
                  (si no falta nada, omite esta sección).
 
+               Formato: el comentario debe estar en Markdown que GitHub renderice
+               (GitHub Flavored Markdown):
+               - Usa encabezados `###` para cada sección (no uses `#` ni `##`).
+               - Usa listas con `-` o numeradas con `1.` y negritas con `**texto**`.
+               - Usa `código` en línea para archivos, funciones y variables, y bloques
+                 con triple acento grave y lenguaje (```js) para fragmentos de código.
+               - Para referenciar código, usa rutas como `game.js` y nombres de
+                 función, sin inventar números de línea que no hayas verificado.
+               - Usa listas de tareas (`- [ ] ...`) para los pasos pendientes o
+                 las preguntas de información faltante.
+               - Respeta los saltos de línea reales: no escribas `\n` literales y
+                 deja una línea en blanco entre párrafos, listas y bloques de código.
+               - No uses HTML, salvo el comentario inicial `<!-- claude-issue-triage -->`.
+
             5. Publica el comentario sin duplicarlo:
                - Busca uno existente cuyo cuerpo empiece con `<!-- claude-issue-triage -->`:
                  gh api repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/comments --paginate
